@@ -104,8 +104,15 @@ export function record(entry) {
   console.log(`${entry.successful ? 'ok      ' : 'rejected'} ${entry.label}  ${entry.hash}`);
 }
 
-export function recordAccounts(accounts, assets) {
-  writeJson('accounts.json', { network: PASSPHRASE, horizon: HORIZON_URL, accounts, assets });
+/**
+ * Records which accounts the evidence belongs to. Call before the first
+ * transaction: if the accounts differ from the recorded ones, the old
+ * transactions are dropped so two runs are never mixed.
+ */
+export function startEvidence(accounts, assets) {
+  const next = { network: PASSPHRASE, horizon: HORIZON_URL, accounts, assets };
+  if (JSON.stringify(readJson('accounts.json', null)) !== JSON.stringify(next)) writeJson('transactions.json', []);
+  writeJson('accounts.json', next);
 }
 
 export { Asset, Operation, Keypair };

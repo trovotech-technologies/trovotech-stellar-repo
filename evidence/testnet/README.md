@@ -29,11 +29,11 @@ A "rejected" row is a transaction the network included in a ledger and refused, 
 
 | What it shows | Result | Transaction |
 |---|---|---|
-| Create account GCIAY5NX | success | [`480b2260b3d5…`](https://stellar.expert/explorer/testnet/tx/480b2260b3d55760236a5e38927865a3b80e7c9db5437ffc6079a7df3f95aee1) |
-| Create account GDH7WBEZ | success | [`61f443833855…`](https://stellar.expert/explorer/testnet/tx/61f44383385558166917ed09045206c75aa8dd83dab6590f39c8300a136eb70f) |
-| Create account GBNLYPYG | success | [`c8c70d70427a…`](https://stellar.expert/explorer/testnet/tx/c8c70d70427a62e2787d9aa7c4602e942e054d886736c2aac7cade623630fcd6) |
-| Create account GBS553VF | success | [`2f4490836ca9…`](https://stellar.expert/explorer/testnet/tx/2f4490836ca9a2ce6c2c4bb14c2a11c19196d3ae37589015d462fa0eb33b8cfc) |
-| Create account GAU5UB4F | success | [`d2fba85fd53c…`](https://stellar.expert/explorer/testnet/tx/d2fba85fd53c9181e14178f0655ddbd4a54b9713457ae566a353a1098fc26760) |
+| Sponsor: account created | success | [`480b2260b3d5…`](https://stellar.expert/explorer/testnet/tx/480b2260b3d55760236a5e38927865a3b80e7c9db5437ffc6079a7df3f95aee1) |
+| Asset issuer: account created | success | [`61f443833855…`](https://stellar.expert/explorer/testnet/tx/61f44383385558166917ed09045206c75aa8dd83dab6590f39c8300a136eb70f) |
+| Distribution: account created | success | [`c8c70d70427a…`](https://stellar.expert/explorer/testnet/tx/c8c70d70427a62e2787d9aa7c4602e942e054d886736c2aac7cade623630fcd6) |
+| NGN issuer: account created | success | [`2f4490836ca9…`](https://stellar.expert/explorer/testnet/tx/2f4490836ca9a2ce6c2c4bb14c2a11c19196d3ae37589015d462fa0eb33b8cfc) |
+| Settlement channel: account created | success | [`d2fba85fd53c…`](https://stellar.expert/explorer/testnet/tx/d2fba85fd53c9181e14178f0655ddbd4a54b9713457ae566a353a1098fc26760) |
 | Asset issuer: authorization flags and multisignature thresholds | success | [`aae69007ab20…`](https://stellar.expert/explorer/testnet/tx/aae69007ab209efea45115a6881b5b00f649df81afb17806b3dc51d20d9ce0d0) |
 | NGN issuer: authorization flags and multisignature thresholds | success | [`15cf64a1e6e1…`](https://stellar.expert/explorer/testnet/tx/15cf64a1e6e1bc9b2e63afc56c83b1faa8cd830488bc88de0f0bfa1deb5d8f8c) |
 | Distribution: multisignature thresholds | success | [`62c978f138f5…`](https://stellar.expert/explorer/testnet/tx/62c978f138f58e0b56b418807e510a370571f115466d0a872acc22b6e5493614) |
@@ -50,8 +50,8 @@ A "rejected" row is a transaction the network included in a ledger and refused, 
 | Issuance: 1000 TRVDEMO to distribution | success | [`f42a48eabe80…`](https://stellar.expert/explorer/testnet/tx/f42a48eabe809b28b86d1b18149174caef2e57dbdaefe340904140333b72da52) |
 | Primary offer: TRVDEMO for TNGN on the Stellar DEX | success | [`5f3dbf640adf…`](https://stellar.expert/explorer/testnet/tx/5f3dbf640adf6462d5c790ea5bcb2b8b1b918329d6dba6de5546ffff3c8ca447) |
 | Distribution: 20 TRVDEMO to investor A | success | [`cf0878dca622…`](https://stellar.expert/explorer/testnet/tx/cf0878dca622f83f44c9ded6d6bdff60aba8f7529127430cd9f4bb7d564a6a71) |
-| Permitted transfer: investor A to approved investor B | success | [`734fdc7937e3…`](https://stellar.expert/explorer/testnet/tx/734fdc7937e35f168f27265b89eeb13a1dd10b7bb46565b83ab59966c67182a7) |
-| Rejected transfer: investor A to an investor who is not approved | rejected (`op_not_authorized`) | [`93f7244bf1c7…`](https://stellar.expert/explorer/testnet/tx/93f7244bf1c7ef9e4740284d8acfe4d92f23f0127c0ffc479b9b93388b0bb976) |
-| Clawback: issuer recovers 1 TRVDEMO from investor B | success | [`5b22e92fbf97…`](https://stellar.expert/explorer/testnet/tx/5b22e92fbf972c10336665020850f473099f0a2e4fd15a8e3ede68570721bb97) |
-| Settlement: mint TNGN, cross the DEX order, remove the trustline | success | [`520bfd69511f…`](https://stellar.expert/explorer/testnet/tx/520bfd69511f3dfed2969a38bd24475e0e9c1061961c39bfa6ee7253b4fccc62) |
-| Unfilled order: whole settlement rejected, no TNGN minted | rejected (`op_under_dest_min`) | [`de953f923088…`](https://stellar.expert/explorer/testnet/tx/de953f923088029f715913f34e8239d666e5e529507c5957799f29c24ec328dd) |
+| Permitted transfer: investor A to approved investor B | success | [`b4719423cf07…`](https://stellar.expert/explorer/testnet/tx/b4719423cf07dfea9753f54f86fb48f616099249a827d35caa5f6aefd3225b49) |
+| Rejected transfer: investor A to an investor who is not approved | rejected (`op_not_authorized`) | [`5dd8695f7d72…`](https://stellar.expert/explorer/testnet/tx/5dd8695f7d72167c2517e38c807cb45c597c5655358d400c10838ba1ca757474) |
+| Clawback: issuer recovers 1 TRVDEMO from investor B | success | [`fb24554b77db…`](https://stellar.expert/explorer/testnet/tx/fb24554b77db5b046e4247c607d86ec961b855cf566a88bfcd5665f5598f4728) |
+| Settlement: mint TNGN, cross the DEX order, remove the trustline | success | [`440809a6a2d1…`](https://stellar.expert/explorer/testnet/tx/440809a6a2d12e51d7759b434a5d21b0b7e5cd5b1bd50a5dac16b3396d1567e1) |
+| Unfilled order: whole settlement rejected, no TNGN minted | rejected (`op_under_dest_min`) | [`6b76d4761981…`](https://stellar.expert/explorer/testnet/tx/6b76d4761981e2c6dfbc64f2677de9a523897e2a1e656fc80814b5e4ad4e04d2) |

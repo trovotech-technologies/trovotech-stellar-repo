@@ -3,7 +3,7 @@
 // Safe to re-run: existing accounts, flags, trustlines and offers are reused.
 import { AuthClawbackEnabledFlag, AuthRequiredFlag, AuthRevocableFlag } from '@stellar/stellar-sdk';
 import {
-  Asset, Operation, accountExists, build, keypair, multisig, recordAccounts, server, submit, two,
+  Asset, Operation, accountExists, build, keypair, multisig, server, startEvidence, submit, two,
 } from './lib.mjs';
 import { writeReport } from './report.mjs';
 
@@ -30,10 +30,10 @@ async function ensureTreasury() {
   if (!response.ok) throw new Error(`friendbot failed: ${response.status}`);
 }
 
-async function createAccount(kp, startingBalance) {
+async function createAccount(kp, name, startingBalance) {
   if (await accountExists(pub(kp))) return;
   const tx = await build(pub(treasury), [Operation.createAccount({ destination: pub(kp), startingBalance })]);
-  await submit(tx, [treasury], { label: `Create account ${pub(kp).slice(0, 8)}` });
+  await submit(tx, [treasury], { label: `${name}: account created` });
 }
 
 /** 2 of 4 keys for payments and authorizations; 3 of 4 to change signers or flags. */
@@ -155,12 +155,27 @@ async function settlement(minimumUnits, options) {
 }
 
 async function main() {
+  startEvidence(
+    {
+      treasury: pub(treasury),
+      sponsor: pub(sponsor.master),
+      assetIssuer: pub(issuer.master),
+      distribution: pub(distribution.master),
+      ngnIssuer: pub(ngnIssuer.master),
+      settlementChannel: pub(channel),
+      investorA: pub(investorA),
+      investorB: pub(investorB),
+      investorNotApproved: pub(investorBlocked),
+    },
+    [ASSET, TNGN].map((a) => ({ code: a.code, issuer: a.issuer })),
+  );
+
   await ensureTreasury();
-  await createAccount(sponsor.master, '200');
-  await createAccount(issuer.master, '10');
-  await createAccount(distribution.master, '10');
-  await createAccount(ngnIssuer.master, '10');
-  await createAccount(channel, '10');
+  await createAccount(sponsor.master, 'Sponsor', '200');
+  await createAccount(issuer.master, 'Asset issuer', '10');
+  await createAccount(distribution.master, 'Distribution', '10');
+  await createAccount(ngnIssuer.master, 'NGN issuer', '10');
+  await createAccount(channel, 'Settlement channel', '10');
 
   // Flags go on before any trustline exists, so every holder is subject to them.
   await makeMultisig(issuer, 'Asset issuer', AuthRequiredFlag | AuthRevocableFlag | AuthClawbackEnabledFlag);
@@ -188,20 +203,6 @@ async function main() {
   });
   if (await balanceOf(pub(investorA), TNGN)) throw new Error('investor A still has a TNGN trustline');
 
-  recordAccounts(
-    {
-      treasury: pub(treasury),
-      sponsor: pub(sponsor.master),
-      assetIssuer: pub(issuer.master),
-      distribution: pub(distribution.master),
-      ngnIssuer: pub(ngnIssuer.master),
-      settlementChannel: pub(channel),
-      investorA: pub(investorA),
-      investorB: pub(investorB),
-      investorNotApproved: pub(investorBlocked),
-    },
-    [ASSET, TNGN].map((a) => ({ code: a.code, issuer: a.issuer })),
-  );
   await writeReport();
 }
 
