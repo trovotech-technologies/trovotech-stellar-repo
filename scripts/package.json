@@ -1,0 +1,17 @@
+{
+  "name": "trovotech-stellar-testnet-poc",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "verify": "node report.mjs",
+    "check": "node --check lib.mjs && node --check demo.mjs && node --check report.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}

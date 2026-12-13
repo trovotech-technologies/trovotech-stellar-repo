@@ -21,7 +21,7 @@ Trovotech Limited (Lagos, Nigeria) is building regulated tokenized capital-marke
 | [`OPEN_SOURCE_PLAN.md`](OPEN_SOURCE_PLAN.md) | What will be published, under which licence, and when |
 | [`LICENSE`](LICENSE) | Apache License 2.0, applying to the material in this repository |
 
-This repository currently contains **documents only**. Code, configuration and contract releases will be added tranche by tranche, as set out in the open-source plan.
+It also contains a [**Stellar Testnet proof of concept**](scripts/README.md) with [public transaction evidence](evidence/testnet/README.md). Application configuration and contract releases will be added tranche by tranche, as set out in the open-source plan.
 
 ## Stellar components in scope
 
