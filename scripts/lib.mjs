@@ -1,9 +1,10 @@
 // Shared helpers for the Stellar Testnet proof-of-concept scripts.
 // Testnet only: the network is fixed below and cannot be changed by configuration.
-import { appendFileSync, chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { appendFileSync, chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Asset, BASE_FEE, Horizon, Keypair, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk';
+import { operationResults, RESULT_NAMES } from './report.mjs';
 
 export const HORIZON_URL = 'https://horizon-testnet.stellar.org';
 export const PASSPHRASE = Networks.TESTNET;
@@ -14,7 +15,21 @@ if (!KEYS_FILE) {
   throw new Error('Set STELLAR_KEYS_FILE to a file outside this repository. Secrets are read from and written to it.');
 }
 
-const EVIDENCE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'evidence', 'testnet');
+const REPO_ROOT = realpathSync.native(join(dirname(fileURLToPath(import.meta.url)), '..'));
+const EVIDENCE_DIR = join(REPO_ROOT, 'evidence', 'testnet');
+
+/** Refuses a keys file anywhere inside this public repository, so it cannot be committed. */
+function assertOutsideRepo(file) {
+  const path = resolve(file);
+  const real = existsSync(path)
+    ? realpathSync.native(path)
+    : join(realpathSync.native(dirname(path)), basename(path));
+  const fromRoot = relative(REPO_ROOT, real);
+  if (fromRoot !== '..' && !fromRoot.startsWith(`..${sep}`) && !isAbsolute(fromRoot)) {
+    throw new Error(`STELLAR_KEYS_FILE resolves to ${real}, inside this repository. Choose a path outside it.`);
+  }
+}
+assertOutsideRepo(KEYS_FILE);
 
 function readKeys() {
   if (!existsSync(KEYS_FILE)) return {};
@@ -64,6 +79,21 @@ export async function build(source, operations, { timeout = 180 } = {}) {
   return builder.setTimeout(timeout).build();
 }
 
+const onLedger = (hash) => server.transactions().transaction(hash).call();
+
+/** The transaction as the ledger has it, or null if Horizon does not know the hash. */
+async function findTransaction(hash, attempts = 1) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await onLedger(hash);
+    } catch (error) {
+      if (error?.response?.status !== 404) throw error;
+      if (attempt >= attempts) return null;
+      await new Promise((done) => setTimeout(done, 5000));
+    }
+  }
+}
+
 /**
  * Signs and submits. With `expectFailure`, the transaction must be included in a
  * ledger and fail with that operation result code, which is what gives a public
@@ -75,7 +105,18 @@ export async function submit(tx, signers, { label, expectFailure } = {}) {
   try {
     await server.submitTransaction(tx);
   } catch (error) {
-    const codes = error?.response?.data?.extras?.result_codes;
+    let codes = error?.response?.data?.extras?.result_codes;
+    // No result codes means the answer was lost, for example a timeout. The
+    // transaction may still have been applied, so ask the ledger.
+    const applied = codes ? null : await findTransaction(hash, 6).catch(() => null);
+    if (applied?.successful) {
+      if (expectFailure) throw new Error(`${label} succeeded but should have failed with ${expectFailure}`);
+      if (label) record({ label, hash, successful: true, result: 'success' });
+      return hash;
+    }
+    if (applied && expectFailure && operationResults(applied.result_xdr).includes(RESULT_NAMES[expectFailure])) {
+      codes = { operations: [expectFailure] };
+    }
     if (expectFailure && codes?.operations?.includes(expectFailure)) {
       record({ label, hash, successful: false, result: expectFailure });
       return hash;
@@ -106,12 +147,15 @@ export function record(entry) {
 
 /**
  * Records which accounts the evidence belongs to. Call before the first
- * transaction: if the accounts differ from the recorded ones, the old
- * transactions are dropped so two runs are never mixed.
+ * transaction: if the accounts differ from the recorded ones, or Testnet has
+ * been reset since, the old transactions are dropped so two runs are never mixed.
  */
-export function startEvidence(accounts, assets) {
+export async function startEvidence(accounts, assets) {
   const next = { network: PASSPHRASE, horizon: HORIZON_URL, accounts, assets };
-  if (JSON.stringify(readJson('accounts.json', null)) !== JSON.stringify(next)) writeJson('transactions.json', []);
+  const [first] = readJson('transactions.json', []);
+  const stale = JSON.stringify(readJson('accounts.json', null)) !== JSON.stringify(next)
+    || (first !== undefined && (await findTransaction(first.hash)) === null);
+  if (stale) writeJson('transactions.json', []);
   writeJson('accounts.json', next);
 }
 

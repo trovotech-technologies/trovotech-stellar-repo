@@ -59,7 +59,7 @@ Trovotech uses an **internal NGN settlement token on Stellar** as a transaction 
 2. The investor pays in naira through the Anchor Platform (SEP-24).
 3. When the payment is confirmed, the token is **minted**, only against confirmed naira received.
 4. A single transaction on the investor's account **adds a temporary trustline** to the token, **crosses the order on the Stellar DEX**, delivers the asset to the investor's wallet, and **removes the trustline**, so the investor's wallet cannot hold the token.
-5. If the order is not filled for any reason, the token is **burned** and the naira is **refunded**.
+5. If the order is not filled for any reason, the naira is **refunded** and any token already minted is **burned**. Where the mint is part of the settlement transaction itself, as in the [Testnet proof of concept](scripts/README.md), an unfilled order mints nothing.
 6. Naira received is **reconciled** against tokens minted and burned.
 
 Investors do not hold, transfer or redeem the token. Investors sell assets on TrovoP2P or any other platform where the asset is listed. The investor **signs this settlement transaction in Trovo App when placing the order**, so the investor keeps control of the account.

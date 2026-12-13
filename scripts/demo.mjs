@@ -155,7 +155,7 @@ async function settlement(minimumUnits, options) {
 }
 
 async function main() {
-  startEvidence(
+  await startEvidence(
     {
       treasury: pub(treasury),
       sponsor: pub(sponsor.master),
@@ -192,9 +192,12 @@ async function main() {
 
   // Check the order book before "accepting payment".
   const book = await server.strictSendPaths(TNGN, ORDER_NGN, [ASSET]).call();
-  if (book.records.length === 0) throw new Error('order book cannot fill the order; payment would not be accepted');
+  const minimumUnits = Number(ORDER_NGN) / Number(PRICE_NGN);
+  if (!book.records.some((path) => Number(path.destination_amount) >= minimumUnits)) {
+    throw new Error('order book cannot fill the order; payment would not be accepted');
+  }
 
-  await settlement(String(Number(ORDER_NGN) / Number(PRICE_NGN)), {
+  await settlement(String(minimumUnits), {
     label: 'Settlement: mint TNGN, cross the DEX order, remove the trustline',
   });
   await settlement('1000000', {
