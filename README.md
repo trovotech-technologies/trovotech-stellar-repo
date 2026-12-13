@@ -52,11 +52,11 @@ Every deliverable is accompanied by public evidence: a tagged release in this re
 
 ## Security
 
-Please report suspected vulnerabilities privately to **[security contact email, to be confirmed]**. Do not open public issues for security reports.
+Please report suspected vulnerabilities privately to [security@trovotech.io](mailto:security@trovotech.io). Do not open public issues for security reports.
 
 ## Contact
 
-Trovotech Limited, Lagos, Nigeria. **[contact email / website, to be confirmed]**
+Trovotech Limited, Lagos, Nigeria. [info@trovotech.io](mailto:info@trovotech.io) · [trovotech.io](https://trovotech.io)
 
 ## Licence
 

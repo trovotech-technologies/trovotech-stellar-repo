@@ -51,9 +51,9 @@ Alerts for failed or stuck transactions, reconciliation mismatches, low sponsor-
 ## 6. Residual risk and known limits
 
 - The platform is pre-launch, and the controls above are not yet all operating in production.
-- Smart-contract and vault code can contain defects despite review; independent audits are **not** funded by the SCF budget and will be arranged separately **[arrangement to be confirmed]**.
+- Smart-contract and vault code can contain defects despite review; independent audits are **not** funded by the SCF budget and will be arranged separately.
 - The Confidential Token is a testnet developer preview; sender and recipient addresses and deposit and withdrawal amounts stay public, and only balances and transfer amounts are hidden.
 
 ## 7. Reporting vulnerabilities
 
-Report privately to **[security contact email, to be confirmed]**. We aim to acknowledge reports within **[x]** business days.
+Report privately to [security@trovotech.io](mailto:security@trovotech.io). We aim to acknowledge reports within 3 business days.
