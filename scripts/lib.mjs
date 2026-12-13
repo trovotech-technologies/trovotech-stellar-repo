@@ -1,6 +1,6 @@
 // Shared helpers for the Stellar Testnet proof-of-concept scripts.
 // Testnet only: the network is fixed below and cannot be changed by configuration.
-import { appendFileSync, chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Asset, BASE_FEE, Horizon, Keypair, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk';
@@ -21,6 +21,10 @@ const EVIDENCE_DIR = join(REPO_ROOT, 'evidence', 'testnet');
 /** Refuses a keys file anywhere inside this public repository, so it cannot be committed. */
 function assertOutsideRepo(file) {
   const path = resolve(file);
+  // A link to a file that does not exist yet would be followed on first write.
+  if (!existsSync(path) && lstatSync(path, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    throw new Error(`STELLAR_KEYS_FILE is a broken link: ${path}. Point it at a real path outside this repository.`);
+  }
   const real = existsSync(path)
     ? realpathSync.native(path)
     : join(realpathSync.native(dirname(path)), basename(path));
