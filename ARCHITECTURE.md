@@ -104,7 +104,7 @@ Live on Stellar mainnet:
 
 ## 9. Onchain success metric (Tranche 3)
 
-Net asset value (NAV) of tokenized real-world assets issued on Stellar mainnet through Trovo App, computed from circulating supply read from Stellar multiplied by the NAV per token set in Trovo Manager, together with verified investor accounts and distribution batches. Measured on mainnet and submitted with Tranche 3, no later than 30 days after launch, with targets sized to a first pilot issuance **[numbers to be confirmed]**; reporting continues monthly for 120 days after launch with US$5,000,000 NAV as a stretch goal. All onchain accounts and contract IDs will be registered with SCF and listed in this repository.
+Net asset value (NAV) of tokenized real-world assets issued on Stellar mainnet through Trovo App, computed from circulating supply read from Stellar multiplied by the NAV per token set in Trovo Manager, together with verified investor accounts and distribution batches. Measured on mainnet and submitted with Tranche 3, no later than 30 days after launch, with targets sized to a first pilot issuance: at least 1 tokenized asset issued, 250 verified investor accounts (each with a funded Stellar account and a trustline), 1 distribution batch paid and reconciled, a limited USDC validation batch through the Stellar Disbursement Platform, and NAV of at least US$1,000,000; reporting continues monthly for 120 days after launch with US$5,000,000 NAV as a stretch goal. All onchain accounts and contract IDs will be registered with SCF and listed in this repository.
 
 ## 10. Regulatory position
 

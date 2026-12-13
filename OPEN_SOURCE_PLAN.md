@@ -21,7 +21,7 @@ The OpenZeppelin Confidential Token contracts are OpenZeppelin's open-source cod
 
 ## Licence
 
-Apache License 2.0 **[proposed; to be confirmed by Trovotech before publication]**, covering documentation, scripts, configuration and any contracts published here. Third-party components keep their own licences. See `LICENSE`.
+Apache License 2.0, covering documentation, scripts, configuration and any contracts published here. Third-party components keep their own licences. See `LICENSE`.
 
 ## Release schedule
 
@@ -70,4 +70,4 @@ Trovotech maintains the repository. Issues and pull requests are welcome for pub
 
 ## Maintenance commitment
 
-Trovotech will keep the published material current through the award period and will mark any component that is superseded or deprecated. **[Post-award maintenance commitment to be confirmed.]**
+Trovotech will keep the published material current through the award period and for 12 months after the final tranche, and will mark any component that is superseded or deprecated.
