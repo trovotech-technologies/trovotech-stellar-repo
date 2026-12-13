@@ -1,6 +1,6 @@
 # Architecture
 
-Public version of the Stellar Integration Technical Architecture submitted with Trovotech's SCF Build Award application. Status: **design for a pre-launch platform; Stellar integration is in development.** Budget and staffing are not repeated here; delivery dates are in the [README](README.md#delivery-plan).
+Public version of the Stellar Integration Technical Architecture submitted with Trovotech's SCF Build Award application. Status: **design for a pre-launch platform; Stellar integration is in development.** Budget and staffing are not published here. The submitted document's threat-model and open-source sections are in [`THREAT_MODEL.md`](THREAT_MODEL.md) and [`OPEN_SOURCE_PLAN.md`](OPEN_SOURCE_PLAN.md).
 
 Trovotech is integrating Stellar as a core settlement and asset-issuance network for its regulated capital-markets platform. The outcome is a production path for issuing, transferring, distributing and redeeming tokenized real-world assets (real estate, agriculture, bonds, mutual funds, mortgage-backed securities and other investment products) under Nigerian SEC oversight, with an auditable migration path from Bantu to Stellar mainnet. The funded work centres on the **Anchor Platform** and **Stellar Disbursement Platform**, with Stellar asset issuance and wallet work linking them to Trovo App.
 
@@ -45,6 +45,7 @@ flowchart TD
   AP --> L
   SDP --> L
   CT -.-> L
+  O --> L
 ```
 
 At launch, naira funding settles through Trovotech's internal NGN settlement token (section 4); cNGN and SEP-31 are later additions.
@@ -69,7 +70,7 @@ Trovotech's **internal NGN settlement token on Stellar** is a transaction instru
 1. **Before a naira payment is accepted, the order book is checked** so that the order can be filled.
 2. The investor pays in naira through the Anchor Platform.
 3. When the payment is confirmed, the token is **minted to the investor's account in a single transaction** that adds a temporary trustline, crosses the investor's order on the Stellar DEX, delivers the asset to the investor's wallet and removes the trustline, so the wallet cannot hold the token.
-4. If the order is not filled, the token is **burned** and the naira is **refunded**. (In the [Testnet proof of concept](scripts/README.md) the mint is inside that single transaction, so a rejected order mints nothing.)
+4. If the order is not filled, the token is **burned** and the naira is **refunded**. Because the mint is part of the settlement transaction, a rejected transaction mints no token, so in that case only the naira needs refunding, as the [Testnet proof of concept](scripts/README.md) shows.
 5. Each unit is minted only against confirmed naira received, and naira received is **reconciled** against tokens minted and burned.
 
 Investors do not hold, transfer or redeem the token. The investor **signs this settlement transaction in Trovo App when placing the order**. cNGN can be added as an additional funding route once it is available on Stellar and approved; it is not a launch condition.
@@ -173,3 +174,30 @@ These targets are sized to a first pilot issuance because Trovotech does not yet
 The integration operates under the Nigerian SEC's Accelerated Regulatory Incubation Programme. Trovotech holds a **conditional Approval in Principle (2 July 2026)**, which is not a final licence, together with a testnet no-objection for testnet activity. Public issuance on Stellar mainnet remains subject to the SEC's conditions.
 
 Publication of code and evidence is covered in the [open-source plan](OPEN_SOURCE_PLAN.md).
+
+## 13. Delivery roadmap
+
+| Tranche | Target date | Key deliverables |
+|---|---|---|
+| 0 | On award approval | Environment and infrastructure provisioning (Anchor Platform and SDP hosting, Stellar testnet and mainnet infrastructure, key-management setup) |
+| 1: integration foundation and Stellar asset MVP | 31 Jan 2027 | Anchor Platform development deployment; SDP integration foundation; Confidential Token testnet deployment (optional privacy layer); Stellar asset issuance, wallet and transaction foundation; Stellar Wallets Kit integration |
+| 2: full integration and institutional privacy testnet | 28 Feb 2027 | Anchor Platform functional integration (including NGN stablecoin interoperability); SDP functional integration; confidential asset and proof integration; cross-component and migration testing; threat model and monitoring plan; validation user testing |
+| 3: production readiness and mainnet launch | 31 May 2027 | Production Anchor Platform and SDP integration; confidential token production integration (subject to audits and review); production migration, mainnet launch and onchain metric; validation user testing |
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| Horizon API | Stellar's HTTP API for submitting transactions and querying ledger state |
+| XDR | External Data Representation, Stellar's binary encoding for transactions and ledger entries |
+| Trustline | An account-level opt-in that lets an account hold a specific issued asset |
+| SEP | Stellar Ecosystem Proposal, a standard protocol for a specific function (for example SEP-24 interactive deposit and withdrawal) |
+| Anchor Platform | Reference implementation that lets an institution act as a fiat or stablecoin on- and off-ramp through SEPs |
+| Stellar Disbursement Platform (SDP) | Open-source tool for bulk, trackable payments to many recipients on Stellar |
+| Confidential Token | OpenZeppelin's contract set for privacy-preserving balances and transfers using zero-knowledge proofs |
+| cNGN | A Nigerian-naira stablecoin issued on several networks; use on Stellar depends on the issuer making it available there |
+| Ed25519 | The signature scheme Stellar uses for account keys and transaction signing |
+| NAV | Net asset value: the value of the circulating supply of a tokenized asset at its latest NAV per token |
+| SEP-41 | Stellar's standard token interface for Soroban contracts; Stellar assets are exposed through it by their Stellar Asset Contract |
+| Stellar Wallets Kit | Open-source library that connects many Stellar wallets to an application through one interface |
+| Multisignature (multisig) | An account setup in which several keys must approve a transaction, according to thresholds set on the account |

@@ -34,7 +34,7 @@ External attackers; malicious or compromised investors; compromised insider or s
 | 5 | Unauthorised holding or transfer of regulated assets | Stellar `AUTH_REQUIRED` and `AUTH_REVOCABLE` flags enforced by the ledger; eligibility revocable if investor status changes |
 | 6 | Fraudulent anchor sessions or forged callbacks | SEP-10 authenticated sessions; signed callbacks; allow-listed endpoints |
 | 7 | Fraudulent or erroneous payout batches (SDP stablecoin batches and bank-paid naira distributions) | Maker-checker approval before execution, including bank payout instructions; reconciliation before a batch is closed; idempotent submission |
-| 8 | Duplicate or replayed transactions | Idempotent submission, duplicate-notification handling, signature verification before any registry update |
+| 8 | Duplicate or replayed transactions | Idempotent submission, duplicate-notification handling, signature verification before any ledger or registry update |
 | 9 | Phishing through wallet connection | Signing requests display transaction details; connection limited to the Stellar Wallets Kit's supported wallets; users sign only with their own wallet |
 | 10 | Sponsored-account abuse (draining fee sponsor) | Capped sponsor balance; rate limits; low-balance and anomaly alerts |
 | 11 | Unauthorised or excess minting of the NGN settlement token; payment fraud; unfilled orders | Minting only on confirmed naira payment; mint and burn restricted to controlled signing; reconciliation of naira received against tokens minted and burned; order-book check before payment is accepted; burn and refund if an order is not filled; temporary trustline removed after settlement so investors never hold the token; alerts on mismatches |
